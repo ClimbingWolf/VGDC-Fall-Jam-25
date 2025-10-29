@@ -3,7 +3,9 @@ var mouse_sensitivity = 0.002
 var vel = 5
 var forward;
 var left;
-
+var force = 20
+var anti_force = -3;
+var force_vec = Vector3(0,0,0);
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 func _input(event):
@@ -13,19 +15,22 @@ func _input(event):
 		$Node3D/MainCamera.rotation.x = clampf($Node3D/MainCamera.rotation.x, -deg_to_rad(70), deg_to_rad(70))
 
 func _physics_process(delta: float) -> void:
-	linear_velocity.x = 0
-	linear_velocity.z = 0
+	force_vec = Vector3(0,0,0);
 	forward = -$Node3D/MainCamera.global_transform.basis.z	
 	forward.y = 0
 	left = -$Node3D/MainCamera.global_transform.basis.x	
 	if(Input.is_action_pressed("forward")):
-		linear_velocity += (forward * vel) 
+		force_vec += forward
 	if(Input.is_action_pressed("down")):
-		linear_velocity += (-forward * vel)
+		force_vec += -forward
 	if(Input.is_action_pressed("left")):
-		linear_velocity += (left * vel)
+		force_vec += left
 	if(Input.is_action_pressed("right")):
-		linear_velocity += (-left * vel)
+		force_vec += -left
+	if(force_vec != Vector3.ZERO):
+		apply_central_force(force_vec * force/sqrt(force_vec.x**2 + force_vec.z**2))
+	apply_central_force(anti_force * Vector3(linear_velocity.x, 0, linear_velocity.z) * (linear_velocity.x ** 2+ linear_velocity.z ** 2) ** 0.01)
+	#print(linear_velocity.x ** 2+ linear_velocity.y ** 2+ linear_velocity.z ** 2)
 
 func rot(vec: Vector3, deg) -> Vector3:
 	return Vector3(vec.x * cos(deg_to_rad(deg) - vec.z*sin(deg_to_rad(deg))),0 , vec.x*sin(deg_to_rad(deg)) + vec.z * cos(deg_to_rad(deg)))
