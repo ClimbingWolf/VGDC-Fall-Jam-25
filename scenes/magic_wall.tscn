@@ -1,10 +1,10 @@
 [gd_scene load_steps=11 format=3 uid="uid://bk0cep5t6h8tb"]
 
-[ext_resource type="Shader" uid="uid://c3f8xrmi0x68s" path="res://scenes/mirror.gdshader" id="1_gah55"]
-[ext_resource type="Script" uid="uid://b71fcutd5wtm0" path="res://scenes/mesh_instance_3d.gd" id="2_6dgn3"]
-[ext_resource type="Script" uid="uid://4c8x8o762xd3" path="res://scenes/current_room_checker.gd" id="3_o3w8e"]
-[ext_resource type="Script" uid="uid://c8kf2igga5h7q" path="res://scenes/next_room_checker.gd" id="4_imp6n"]
-[ext_resource type="Script" uid="uid://cmpux6jsks0jr" path="res://scenes/have_both_rooms.gd" id="5_ligt1"]
+[ext_resource type="Shader" uid="uid://c3f8xrmi0x68s" path="res://scripts/mirror.gdshader" id="1_gah55"]
+[ext_resource type="Script" uid="uid://b71fcutd5wtm0" path="res://scripts/mesh_instance_3d.gd" id="2_6dgn3"]
+[ext_resource type="Script" uid="uid://4c8x8o762xd3" path="res://scripts/current_room_checker.gd" id="3_o3w8e"]
+[ext_resource type="Script" uid="uid://c8kf2igga5h7q" path="res://scripts/next_room_checker.gd" id="4_imp6n"]
+[ext_resource type="Script" uid="uid://cmpux6jsks0jr" path="res://scripts/have_both_rooms.gd" id="5_ligt1"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_tbgi4"]
 

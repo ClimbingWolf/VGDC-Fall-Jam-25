@@ -1,6 +1,6 @@
 extends RigidBody3D
 
-var force = 1000
+@export var force = 1000
 var springing = false
 
 func _ready() -> void:

@@ -1,6 +1,6 @@
 [gd_scene load_steps=5 format=3 uid="uid://bp018c1at3wwq"]
 
-[ext_resource type="Script" uid="uid://dx8173hidvcmx" path="res://scenes/spring_body.gd" id="2_6vrsj"]
+[ext_resource type="Script" uid="uid://dx8173hidvcmx" path="res://scripts/spring_body.gd" id="2_6vrsj"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qt3sk"]
 albedo_color = Color(0.47, 0.14883333, 0, 1)
