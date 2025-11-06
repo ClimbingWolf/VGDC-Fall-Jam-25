@@ -29,3 +29,8 @@ mesh = SubResource("BoxMesh_qt3sk")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="SpringBody"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0059051514, 0)
 shape = SubResource("BoxShape3D_61klm")
+
+[node name="Timer" type="Timer" parent="SpringBody"]
+one_shot = true
+
+[connection signal="timeout" from="SpringBody/Timer" to="SpringBody" method="_on_timer_timeout"]

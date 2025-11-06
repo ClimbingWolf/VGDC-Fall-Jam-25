@@ -10,7 +10,6 @@ var timer: Timer;
 var mat: StandardMaterial3D
 
 func _ready() -> void:
-	print("ahoy")
 	mat = $MeshInstance3D.get_active_material(0)
 	$CollisionShape3D.disabled = false
 	
@@ -22,7 +21,6 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	
 	if(!active):
-		print("evil")
 		
 		
 		mat.albedo_color = gray
