@@ -1,0 +1,188 @@
+[gd_scene load_steps=19 format=3 uid="uid://g65xkol4ljt0"]
+
+[ext_resource type="Script" uid="uid://b2rk8ofp2eba1" path="res://scripts/movement.gd" id="1_sugp2"]
+[ext_resource type="Script" uid="uid://caicjixtbw0bx" path="res://scenes/main_camera.gd" id="2_tbgi4"]
+[ext_resource type="Shader" uid="uid://c3f8xrmi0x68s" path="res://scenes/mirror.gdshader" id="3_jyhfs"]
+[ext_resource type="MeshLibrary" uid="uid://dnq7hi5whp5ka" path="res://block.tres" id="3_sugp2"]
+[ext_resource type="Script" uid="uid://b71fcutd5wtm0" path="res://scenes/mesh_instance_3d.gd" id="4_jyhfs"]
+[ext_resource type="Script" uid="uid://4c8x8o762xd3" path="res://scenes/current_room_checker.gd" id="6_tefeu"]
+[ext_resource type="Script" uid="uid://c8kf2igga5h7q" path="res://scenes/next_room_checker.gd" id="7_o6xl0"]
+[ext_resource type="Script" uid="uid://cmpux6jsks0jr" path="res://scenes/have_both_rooms.gd" id="8_tipki"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_7dm0k"]
+sky_top_color = Color(0.21187147, 0.4518051, 0.74662113, 1)
+sky_horizon_color = Color(0.598812, 0.6510453, 0.7157494, 1)
+ground_horizon_color = Color(0.598812, 0.6510453, 0.7157494, 1)
+
+[sub_resource type="Sky" id="Sky_ig7tw"]
+sky_material = SubResource("ProceduralSkyMaterial_7dm0k")
+
+[sub_resource type="Environment" id="Environment_0xm2m"]
+background_mode = 2
+sky = SubResource("Sky_ig7tw")
+tonemap_mode = 2
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_ig7tw"]
+friction = 0.0
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_0xm2m"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_sugp2"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_tbgi4"]
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_sugp2"]
+viewport_path = NodePath("MapAnchor/Map/Magic Walls/Magic Wall/SubViewport")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_tefeu"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("3_jyhfs")
+shader_parameter/refl_tx = SubResource("ViewportTexture_sugp2")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_tbgi4"]
+size = Vector3(2, 0.25, 2)
+
+[node name="Main" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_0xm2m")
+
+[node name="player" type="RigidBody3D" parent="." groups=["player"]]
+axis_lock_angular_x = true
+axis_lock_angular_y = true
+axis_lock_angular_z = true
+physics_material_override = SubResource("PhysicsMaterial_ig7tw")
+script = ExtResource("1_sugp2")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="player"]
+shape = SubResource("CapsuleShape3D_0xm2m")
+
+[node name="Node3D" type="Node3D" parent="player"]
+
+[node name="MainCamera" type="Camera3D" parent="player/Node3D"]
+current = true
+script = ExtResource("2_tbgi4")
+
+[node name="MapAnchor" type="Node3D" parent="."]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
+
+[node name="Map" type="Node3D" parent="MapAnchor"]
+
+[node name="GridMap" type="GridMap" parent="MapAnchor/Map"]
+mesh_library = ExtResource("3_sugp2")
+physics_material = SubResource("PhysicsMaterial_sugp2")
+cell_size = Vector3(1, 1, 1)
+cell_octant_size = 16
+data = {
+"cells": PackedInt32Array(-65539, 65533, 786432, -65539, 65534, 786432, -65539, 65535, 786432, -65539, 0, 786432, -65539, 1, 786432, -65539, 2, 786432, -65538, 65533, 786432, -65538, 65534, 786432, -65538, 65535, 786432, -65538, 0, 786432, -65538, 1, 786432, -65538, 2, 786432, -65537, 65533, 786432, -65537, 65534, 786432, -65537, 65535, 786432, -65537, 0, 786432, -65537, 1, 786432, -131072, 65533, 786432, -131072, 65534, 786432, -131072, 65535, 786432, -131072, 0, 786432, -131072, 1, 786432, -131071, 65533, 786432, -131071, 65534, 786432, -131071, 65535, 786432, -131071, 0, 786432, -131071, 1, 786432, -131070, 65533, 786432, -131070, 65534, 786432, -131070, 65535, 786432, -131070, 0, 786432, -131070, 1, 786432, -131070, 2, 786432, -131072, 2, 786432, -65537, 2, 786432, -131071, 2, 786432, -65534, 3, 786432, -65535, 3, 786432, -65536, 3, 786432, -1, 3, 786432, -2, 3, 786432, -3, 3, 786432, -65533, 2, 786432, -65533, 1, 786432, -65533, 65534, 786432, -65533, 65533, 786432, -65534, 65532, 786432, -65535, 65532, 786432, -65536, 65532, 786432, -1, 65532, 786432, -2, 65532, 786432, -3, 65532, 786432, -4, 65533, 786432, -4, 65534, 786432, -4, 1, 786432, -4, 2, 786432, 3, 65534, 786432, 3, 65533, 786432, 3, 1, 786432, 3, 2, 786432, 65532, 2, 786432, 65532, 1, 786432, 65532, 65534, 786432, 65532, 65533, 786432, 65533, 3, 786432, 65534, 3, 786432, 65535, 3, 786432, 0, 3, 786432, 1, 3, 786432, 2, 3, 786432, 65533, 65532, 786432, 65534, 65532, 786432, 65535, 65532, 786432, 0, 65532, 786432, 1, 65532, 786432, 2, 65532, 786432, 65539, 2, 786432, 65539, 1, 786432, 65539, 0, 786432, 65539, 65535, 786432, 65539, 65534, 786432, 65539, 65533, 786432, 131068, 2, 786432, 131068, 1, 786432, 131068, 0, 786432, 131068, 65535, 786432, 131068, 65534, 786432, 131068, 65533, 786432, 131069, 3, 786432, 131070, 3, 786432, 131071, 3, 786432, 65536, 3, 786432, 65537, 3, 786432, 65538, 3, 786432, 131069, 65532, 786432, 131070, 65532, 786432, 131071, 65532, 786432, 65536, 65532, 786432, 65537, 65532, 786432, 65538, 65532, 786432, 196605, 65532, 786432, 196606, 65532, 786432, 196607, 65532, 786432, 131072, 65532, 786432, 131073, 65532, 786432, 131074, 65532, 786432, 196605, 3, 786432, 196606, 3, 786432, 196607, 3, 786432, 131072, 3, 786432, 131073, 3, 786432, 131074, 3, 786432, 131075, 1, 786432, 131075, 2, 786432, 131075, 65533, 786432, 196604, 65533, 786432, 196604, 65534, 786432, 196604, 1, 786432, 196604, 2, 786432, 262141, 3, 786432, 262142, 3, 786432, 262143, 3, 786432, 196608, 3, 786432, 196609, 3, 786432, 196610, 3, 786432, 196611, 2, 786432, 196611, 1, 786432, 196611, 65533, 786432, 262141, 65532, 786432, 262142, 65532, 786432, 262143, 65532, 786432, 196608, 65532, 786432, 196609, 65532, 786432, 196610, 65532, 786432, 262140, 65533, 786432, 262140, 65534, 786432, 262140, 1, 786432, 262140, 2, 786432, 327677, 2, 786432, 327678, 2, 786432, 327679, 2, 786432, 262144, 2, 786432, 262145, 2, 786432, 262145, 1, 786432, 262146, 2, 786432, 262146, 1, 786432, 262146, 0, 786432, 262146, 65535, 786432, 262146, 65534, 786432, 262145, 65534, 786432, 262145, 65533, 786432, 327678, 0, 786432, 327677, 0, 786432, 327677, 1, 786432, 327677, 65535, 786432, 327677, 65534, 786432, 327677, 65533, 786432, 327678, 65533, 786432, 327679, 65533, 786432, 262144, 65533, 786432, 262146, 65533, 786432, 327679, 65534, 786432, 327678, 65534, 786432, 327678, 65535, 786432, 327679, 0, 786432, 262144, 65535, 786432, 327679, 65535, 786432, 262144, 0, 786432, 327678, 1, 786432, 327679, 1, 786432, 262144, 1, 786432, 262145, 0, 786432, 262145, 65535, 786432, 262144, 65534, 786432, -65540, 65535, 786432, -65540, 0, 786432, -131069, 0, 786432, -131069, 65535, 786432, 131075, 65534, 786432, 196611, 65534, 786432, 327676, 65535, 786432, 327676, 0, 786432, 262147, 0, 786432, 262147, 65535, 786432)
+}
+metadata/_editor_floor_ = Vector3(0, 4, 0)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="MapAnchor/Map"]
+transform = Transform3D(-0.5632113, 0.5547909, 0.6123726, 0.076367125, -0.70297104, 0.70710677, 0.82277656, 0.44501564, 0.35355338, 4, 7, 4)
+visible = false
+light_indirect_energy = 0.0
+light_angular_distance = 11.13
+shadow_enabled = true
+
+[node name="Magic Walls" type="Node3D" parent="MapAnchor/Map"]
+
+[node name="Magic Wall" type="MeshInstance3D" parent="MapAnchor/Map/Magic Walls"]
+transform = Transform3D(4.371139e-08, 1, 2.5034345e-07, 1, -4.371139e-08, 0, 1.1061126e-14, 2.5034345e-07, -1, -4, 0, -0.5)
+mesh = SubResource("PlaneMesh_tbgi4")
+skeleton = NodePath("../../../..")
+surface_material_override/0 = SubResource("ShaderMaterial_tefeu")
+script = ExtResource("4_jyhfs")
+rotation_deg = -90
+
+[node name="SubViewport" type="SubViewport" parent="MapAnchor/Map/Magic Walls/Magic Wall"]
+
+[node name="Camera3D" type="Camera3D" parent="MapAnchor/Map/Magic Walls/Magic Wall/SubViewport"]
+transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 0, 0, 1)
+
+[node name="DummyCamRotator" type="Node3D" parent="MapAnchor/Map/Magic Walls/Magic Wall"]
+transform = Transform3D(4.371139e-08, 1, 1.0942859e-14, 1, -4.371139e-08, 2.5034345e-07, 2.5034345e-07, 1.1826698e-16, -1, 0, 0, 0)
+
+[node name="DummyCam" type="Node3D" parent="MapAnchor/Map/Magic Walls/Magic Wall/DummyCamRotator"]
+transform = Transform3D(3.090862e-08, 0.7071069, -0.70710677, 1, -4.3711392e-08, 0, -3.090862e-08, -0.70710677, -0.7071069, 0, 0, 0)
+
+[node name="CurrentRoomChecker" type="Area3D" parent="MapAnchor/Map/Magic Walls/Magic Wall"]
+script = ExtResource("6_tefeu")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MapAnchor/Map/Magic Walls/Magic Wall/CurrentRoomChecker"]
+transform = Transform3D(1, 2.7394732e-21, 0, 2.7690804e-21, 1, 0, 0, 0, 1, 2.1855683e-08, 0.87499905, 2.3841858e-07)
+shape = SubResource("BoxShape3D_tbgi4")
+
+[node name="NextRoomChecker" type="Area3D" parent="MapAnchor/Map/Magic Walls/Magic Wall"]
+script = ExtResource("7_o6xl0")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MapAnchor/Map/Magic Walls/Magic Wall/NextRoomChecker"]
+transform = Transform3D(1, 2.7394732e-21, 0, 2.7690804e-21, 1, 0, 0, 0, 1, 0, -0.875, 0)
+shape = SubResource("BoxShape3D_tbgi4")
+
+[node name="HaveBothRooms" type="Area3D" parent="MapAnchor/Map/Magic Walls/Magic Wall"]
+script = ExtResource("8_tipki")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MapAnchor/Map/Magic Walls/Magic Wall/HaveBothRooms"]
+transform = Transform3D(1, 2.7394732e-21, 0, 2.7690804e-21, 1, 0, 0, 0, 1, 0, 0, 0)
+shape = SubResource("BoxShape3D_tbgi4")
+
+[node name="Magic Wall2" type="MeshInstance3D" parent="MapAnchor/Map/Magic Walls"]
+transform = Transform3D(-4.371139e-08, -1, -1.6292066e-07, 1, -4.371139e-08, 0, -7.239755e-15, -1.6292066e-07, 1, 4, 0, -0.49999958)
+mesh = SubResource("PlaneMesh_tbgi4")
+skeleton = NodePath("../../../..")
+surface_material_override/0 = SubResource("ShaderMaterial_tefeu")
+script = ExtResource("4_jyhfs")
+rotation_deg = 90
+
+[node name="SubViewport" type="SubViewport" parent="MapAnchor/Map/Magic Walls/Magic Wall2"]
+
+[node name="Camera3D" type="Camera3D" parent="MapAnchor/Map/Magic Walls/Magic Wall2/SubViewport"]
+transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 0, 0, 1)
+
+[node name="DummyCamRotator" type="Node3D" parent="MapAnchor/Map/Magic Walls/Magic Wall2"]
+transform = Transform3D(4.371139e-08, 1, 1.0942859e-14, 1, -4.371139e-08, 2.5034345e-07, 2.5034345e-07, 1.1826698e-16, -1, 0, 0, 0)
+
+[node name="DummyCam" type="Node3D" parent="MapAnchor/Map/Magic Walls/Magic Wall2/DummyCamRotator"]
+transform = Transform3D(3.090862e-08, 0.7071069, -0.70710677, 1, -4.3711392e-08, 0, -3.090862e-08, -0.70710677, -0.7071069, 0, 0, 0)
+
+[node name="CurrentRoomChecker" type="Area3D" parent="MapAnchor/Map/Magic Walls/Magic Wall2"]
+script = ExtResource("6_tefeu")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MapAnchor/Map/Magic Walls/Magic Wall2/CurrentRoomChecker"]
+transform = Transform3D(1, 2.7394732e-21, 0, 2.7690804e-21, 1, 0, 0, 0, 1, 2.1855683e-08, 0.87499905, 2.3841858e-07)
+shape = SubResource("BoxShape3D_tbgi4")
+
+[node name="NextRoomChecker" type="Area3D" parent="MapAnchor/Map/Magic Walls/Magic Wall2"]
+script = ExtResource("7_o6xl0")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MapAnchor/Map/Magic Walls/Magic Wall2/NextRoomChecker"]
+transform = Transform3D(1, 2.7394732e-21, 0, 2.7690804e-21, 1, 0, 0, 0, 1, 0, -0.875, 0)
+shape = SubResource("BoxShape3D_tbgi4")
+
+[node name="HaveBothRooms" type="Area3D" parent="MapAnchor/Map/Magic Walls/Magic Wall2"]
+script = ExtResource("8_tipki")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MapAnchor/Map/Magic Walls/Magic Wall2/HaveBothRooms"]
+transform = Transform3D(1, 2.7394732e-21, 0, 2.7690804e-21, 1, 0, 0, 0, 1, 0, 0, 0)
+shape = SubResource("BoxShape3D_tbgi4")
+
+[connection signal="body_shape_entered" from="MapAnchor/Map/Magic Walls/Magic Wall/CurrentRoomChecker" to="MapAnchor/Map/Magic Walls/Magic Wall/CurrentRoomChecker" method="_on_body_shape_entered"]
+[connection signal="body_shape_exited" from="MapAnchor/Map/Magic Walls/Magic Wall/CurrentRoomChecker" to="MapAnchor/Map/Magic Walls/Magic Wall/CurrentRoomChecker" method="_on_body_shape_exited"]
+[connection signal="current_room_status" from="MapAnchor/Map/Magic Walls/Magic Wall/CurrentRoomChecker" to="MapAnchor/Map/Magic Walls/Magic Wall" method="_on_current_room_checker_current_room_status"]
+[connection signal="body_shape_entered" from="MapAnchor/Map/Magic Walls/Magic Wall/NextRoomChecker" to="MapAnchor/Map/Magic Walls/Magic Wall/NextRoomChecker" method="_on_body_shape_entered"]
+[connection signal="body_shape_exited" from="MapAnchor/Map/Magic Walls/Magic Wall/NextRoomChecker" to="MapAnchor/Map/Magic Walls/Magic Wall/NextRoomChecker" method="_on_body_shape_exited"]
+[connection signal="next_room_status" from="MapAnchor/Map/Magic Walls/Magic Wall/NextRoomChecker" to="MapAnchor/Map/Magic Walls/Magic Wall" method="_on_next_room_checker_next_room_status"]
+[connection signal="between_room_status" from="MapAnchor/Map/Magic Walls/Magic Wall/HaveBothRooms" to="MapAnchor/Map/Magic Walls/Magic Wall" method="_on_have_both_rooms_between_room_status"]
+[connection signal="body_shape_entered" from="MapAnchor/Map/Magic Walls/Magic Wall/HaveBothRooms" to="MapAnchor/Map/Magic Walls/Magic Wall/HaveBothRooms" method="_on_body_shape_entered"]
+[connection signal="body_shape_exited" from="MapAnchor/Map/Magic Walls/Magic Wall/HaveBothRooms" to="MapAnchor/Map/Magic Walls/Magic Wall/HaveBothRooms" method="_on_body_shape_exited"]
+[connection signal="body_shape_entered" from="MapAnchor/Map/Magic Walls/Magic Wall2/CurrentRoomChecker" to="MapAnchor/Map/Magic Walls/Magic Wall2/CurrentRoomChecker" method="_on_body_shape_entered"]
+[connection signal="body_shape_exited" from="MapAnchor/Map/Magic Walls/Magic Wall2/CurrentRoomChecker" to="MapAnchor/Map/Magic Walls/Magic Wall2/CurrentRoomChecker" method="_on_body_shape_exited"]
+[connection signal="current_room_status" from="MapAnchor/Map/Magic Walls/Magic Wall2/CurrentRoomChecker" to="MapAnchor/Map/Magic Walls/Magic Wall2" method="_on_current_room_checker_current_room_status"]
+[connection signal="body_shape_entered" from="MapAnchor/Map/Magic Walls/Magic Wall2/NextRoomChecker" to="MapAnchor/Map/Magic Walls/Magic Wall2/NextRoomChecker" method="_on_body_shape_entered"]
+[connection signal="body_shape_exited" from="MapAnchor/Map/Magic Walls/Magic Wall2/NextRoomChecker" to="MapAnchor/Map/Magic Walls/Magic Wall2/NextRoomChecker" method="_on_body_shape_exited"]
+[connection signal="next_room_status" from="MapAnchor/Map/Magic Walls/Magic Wall2/NextRoomChecker" to="MapAnchor/Map/Magic Walls/Magic Wall2" method="_on_next_room_checker_next_room_status"]
+[connection signal="between_room_status" from="MapAnchor/Map/Magic Walls/Magic Wall2/HaveBothRooms" to="MapAnchor/Map/Magic Walls/Magic Wall2" method="_on_have_both_rooms_between_room_status"]
+[connection signal="body_shape_entered" from="MapAnchor/Map/Magic Walls/Magic Wall2/HaveBothRooms" to="MapAnchor/Map/Magic Walls/Magic Wall2/HaveBothRooms" method="_on_body_shape_entered"]
+[connection signal="body_shape_exited" from="MapAnchor/Map/Magic Walls/Magic Wall2/HaveBothRooms" to="MapAnchor/Map/Magic Walls/Magic Wall2/HaveBothRooms" method="_on_body_shape_exited"]

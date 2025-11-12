@@ -1,0 +1,29 @@
+[gd_scene load_steps=5 format=3 uid="uid://c7y175mhiq5d8"]
+
+[ext_resource type="Script" uid="uid://be52djuddgk6d" path="res://scripts/orb.gd" id="1_ktqa0"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_ktqa0"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ya4ey"]
+albedo_color = Color(0.2, 1, 0, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_eb6dy"]
+
+[node name="orb" type="Area3D"]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0, 0)
+script = ExtResource("1_ktqa0")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.28284273, -0.28284273, 0, 0.19999999, 0.19999999, -0.28284273, 0.19999999, 0.19999999, 0.28284273, 0, 0, 0)
+mesh = SubResource("BoxMesh_ktqa0")
+surface_material_override/0 = SubResource("StandardMaterial3D_ya4ey")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("BoxShape3D_eb6dy")
+
+[node name="Timer" type="Timer" parent="."]
+one_shot = true
+
+[connection signal="body_shape_entered" from="." to="." method="_on_body_shape_entered"]
+[connection signal="body_shape_exited" from="." to="." method="_on_body_shape_exited"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

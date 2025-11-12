@@ -1,0 +1,81 @@
+[gd_scene load_steps=11 format=3 uid="uid://bk0cep5t6h8tb"]
+
+[ext_resource type="Shader" uid="uid://c3f8xrmi0x68s" path="res://scripts/mirror.gdshader" id="1_gah55"]
+[ext_resource type="Script" uid="uid://b71fcutd5wtm0" path="res://scripts/mesh_instance_3d.gd" id="2_6dgn3"]
+[ext_resource type="Script" uid="uid://4c8x8o762xd3" path="res://scripts/current_room_checker.gd" id="3_o3w8e"]
+[ext_resource type="Script" uid="uid://c8kf2igga5h7q" path="res://scripts/next_room_checker.gd" id="4_imp6n"]
+[ext_resource type="Script" uid="uid://cmpux6jsks0jr" path="res://scripts/have_both_rooms.gd" id="5_ligt1"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_tbgi4"]
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_sugp2"]
+viewport_path = NodePath("MapAnchor/Map/Magic Walls/Magic Wall/SubViewport")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_tefeu"]
+resource_local_to_scene = true
+render_priority = 0
+shader = ExtResource("1_gah55")
+shader_parameter/refl_tx = SubResource("ViewportTexture_sugp2")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_tbgi4"]
+size = Vector3(2, 0.25, 2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_tipki"]
+size = Vector3(2, 0.5, 2)
+
+[node name="Magic Wall" type="MeshInstance3D"]
+transform = Transform3D(4.371139e-08, 1, 2.5034345e-07, 1, -4.371139e-08, 0, 1.1061126e-14, 2.5034345e-07, -1, 0, 0, 0)
+mesh = SubResource("PlaneMesh_tbgi4")
+skeleton = NodePath("../../../..")
+surface_material_override/0 = SubResource("ShaderMaterial_tefeu")
+script = ExtResource("2_6dgn3")
+rotation_deg = 90
+
+[node name="SubViewport" type="SubViewport" parent="."]
+
+[node name="Camera3D" type="Camera3D" parent="SubViewport"]
+transform = Transform3D(0.99999994, 0, 0, 0, 1, 0, 0, 0, 0.99999994, 0, 0, 1)
+
+[node name="DummyCamRotator" type="Node3D" parent="."]
+transform = Transform3D(4.371139e-08, 1, 1.0942859e-14, 1, -4.371139e-08, 2.5034345e-07, 2.5034345e-07, 1.1826698e-16, -1, 0, 0, 0)
+
+[node name="DummyCam" type="Node3D" parent="DummyCamRotator"]
+transform = Transform3D(3.090862e-08, 0.7071069, -0.70710677, 1, -4.3711392e-08, 0, -3.090862e-08, -0.70710677, -0.7071069, 0, 0, 0)
+
+[node name="CurrentRoomChecker" type="Area3D" parent="."]
+script = ExtResource("3_o3w8e")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CurrentRoomChecker"]
+transform = Transform3D(1, 2.7394732e-21, 0, 2.7690804e-21, 1, 0, 0, 0, 1, 2.1855683e-08, 0.87499905, 2.3841858e-07)
+shape = SubResource("BoxShape3D_tbgi4")
+
+[node name="NextRoomChecker" type="Area3D" parent="."]
+script = ExtResource("4_imp6n")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NextRoomChecker"]
+transform = Transform3D(1, 2.7394732e-21, 0, 2.7690804e-21, 1, 0, 0, 0, 1, 0, -0.875, 0)
+shape = SubResource("BoxShape3D_tbgi4")
+
+[node name="HaveBothRooms" type="Area3D" parent="."]
+script = ExtResource("5_ligt1")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HaveBothRooms"]
+transform = Transform3D(1, 2.7394732e-21, 0, 2.7690804e-21, 1, 0, 0, 0, 1, 0, 0, 0)
+shape = SubResource("BoxShape3D_tbgi4")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="."]
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D"]
+shape = SubResource("BoxShape3D_tipki")
+
+[connection signal="body_shape_entered" from="CurrentRoomChecker" to="CurrentRoomChecker" method="_on_body_shape_entered"]
+[connection signal="body_shape_exited" from="CurrentRoomChecker" to="CurrentRoomChecker" method="_on_body_shape_exited"]
+[connection signal="current_room_status" from="CurrentRoomChecker" to="." method="_on_current_room_checker_current_room_status"]
+[connection signal="body_shape_entered" from="NextRoomChecker" to="NextRoomChecker" method="_on_body_shape_entered"]
+[connection signal="body_shape_exited" from="NextRoomChecker" to="NextRoomChecker" method="_on_body_shape_exited"]
+[connection signal="next_room_status" from="NextRoomChecker" to="." method="_on_next_room_checker_next_room_status"]
+[connection signal="between_room_status" from="HaveBothRooms" to="." method="_on_have_both_rooms_between_room_status"]
+[connection signal="body_shape_entered" from="HaveBothRooms" to="HaveBothRooms" method="_on_body_shape_entered"]
+[connection signal="body_shape_exited" from="HaveBothRooms" to="HaveBothRooms" method="_on_body_shape_exited"]

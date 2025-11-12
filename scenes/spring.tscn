@@ -1,0 +1,30 @@
+[gd_scene load_steps=4 format=3 uid="uid://bp018c1at3wwq"]
+
+[ext_resource type="Script" uid="uid://dx8173hidvcmx" path="res://scripts/spring_body.gd" id="2_6vrsj"]
+[ext_resource type="PackedScene" uid="uid://cnrma0yt7uv26" path="res://models/spring.gltf" id="2_f6w1c"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_61klm"]
+size = Vector3(1.9803467, 0.18283081, 1.9802246)
+
+[node name="Spring" type="Node3D"]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0, 0)
+
+[node name="SpringBody" type="RigidBody3D" parent="."]
+axis_lock_linear_x = true
+axis_lock_linear_y = true
+axis_lock_linear_z = true
+can_sleep = false
+lock_rotation = true
+script = ExtResource("2_6vrsj")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SpringBody"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.00201416, 0.0059051514, 0.0035400349)
+shape = SubResource("BoxShape3D_61klm")
+
+[node name="Timer" type="Timer" parent="SpringBody"]
+one_shot = true
+
+[node name="blockbench_export" parent="SpringBody" instance=ExtResource("2_f6w1c")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, -1.25, 0)
+
+[connection signal="timeout" from="SpringBody/Timer" to="SpringBody" method="_on_timer_timeout"]

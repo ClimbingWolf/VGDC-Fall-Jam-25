@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3 uid="uid://bke3aoytgxhnp"]
+
+[ext_resource type="PackedScene" uid="uid://dfxg5hno7rdep" path="res://models/cube.gltf" id="1_02iw0"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_02iw0"]
+
+[node name="blockbench_export" instance=ExtResource("1_02iw0")]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="cuboid" index="0"]
+disable_mode = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="cuboid/StaticBody3D" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("BoxShape3D_02iw0")

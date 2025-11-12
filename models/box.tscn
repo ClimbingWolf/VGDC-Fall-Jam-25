@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3 uid="uid://c4a5i2igak4xp"]
+
+[ext_resource type="PackedScene" uid="uid://w3uy3hfyt4it" path="res://models/floorWall.gltf" id="1_jvd11"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_oq5cr"]
+
+[node name="blockbench_export" instance=ExtResource("1_jvd11")]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="cuboid" index="0"]
+disable_mode = 2
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="cuboid/StaticBody3D" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+shape = SubResource("BoxShape3D_oq5cr")

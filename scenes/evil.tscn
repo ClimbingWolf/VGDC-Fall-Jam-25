@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3 uid="uid://di3r0k3sq2f80"]
+
+[ext_resource type="Script" uid="uid://de2qjhwe5lk74" path="res://scenes/evil_plane.gd" id="1_t4s5b"]
+
+[node name="evil" type="Area3D"]
+script = ExtResource("1_t4s5b")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 0, 0, 0)
